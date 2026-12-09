@@ -1,54 +1,36 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+// robot-proof-one-line-v2 — main.ts (chunk 1)
+// Reads entry.txt (same directory as this script) and prints it verbatim.
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-// Funniest "I'm Not a Robot" Proof Wins
-// slug: u-hamsyh-funniest-i-m-not-a-robot-proof-wins-8f6807f8
-// Gate: /output/entry.txt is UTF-8 text of 1-250 characters, not only
-// whitespace; the entry itself must be one sentence of at most 25 words.
+const here = dirname(fileURLToPath(import.meta.url));
+const entryPath = join(here, "entry.txt");
 
-const MAX_CHARS = 250;
-const MAX_WORDS = 25;
-
-function countWords(text: string): number {
-  return text.trim().split(/\s+/).filter(Boolean).length;
+let entry: string;
+try {
+  entry = readFileSync(entryPath, "utf8");
+} catch (err) {
+  process.stderr.write(`ERROR: cannot read entry.txt at ${entryPath}\n`);
+  process.exit(1);
+}
+if (entry.endsWith("\n")) {
+  process.stderr.write("GATE FAIL: entry.txt must not end with a trailing newline\n");
+  process.exit(1);
 }
 
-function countSentences(text: string): number {
-  // A sentence ends with ., ! or ? followed by end-of-text (or whitespace).
-  const trimmed = text.trim();
-  const terminators = trimmed.match(/[.!?]+(?=\s|$)/g);
-  return terminators ? terminators.length : 0;
+// Gate check (bounty: 1 sentence, at most 25 words, 1-250 chars, ASCII).
+const words = entry.trim().split(/\s+/).filter(Boolean).length;
+const sentenceCount = (entry.match(/\./g) ?? []).length;
+const isAscii = /^[\x00-\x7F]*$/.test(entry);
+const failures: string[] = [];
+if (entry.length < 1 || entry.length > 250) failures.push(`chars ${entry.length} out of 1-250`);
+if (words > 25) failures.push(`words ${words} over 25`);
+if (sentenceCount !== 1) failures.push(`sentences ${sentenceCount} != 1`);
+if (!isAscii) failures.push("non-ASCII characters present");
+if (failures.length > 0) {
+  process.stderr.write(`GATE FAIL: ${failures.join("; ")}\n`);
+  process.exit(1);
 }
 
-function validateGate(text: string): void {
-  if (text.length < 1 || text.length > MAX_CHARS) {
-    throw new Error(`gate: entry must be 1-${MAX_CHARS} characters, got ${text.length}`);
-  }
-  if (text.trim().length === 0) {
-    throw new Error("gate: entry must not be only whitespace");
-  }
-  if (countSentences(text) !== 1) {
-    throw new Error(`gate: entry must be exactly 1 sentence, got ${countSentences(text)}`);
-  }
-  const words = countWords(text);
-  if (words > MAX_WORDS) {
-    throw new Error(`gate: entry must be at most ${MAX_WORDS} words, got ${words}`);
-  }
-}
-
-function main(): void {
-  const here = dirname(fileURLToPath(import.meta.url));
-  const text = readFileSync(join(here, "entry.txt"), "utf8");
-  validateGate(text);
-  mkdirSync("/output", { recursive: true });
-  writeFileSync("/output/entry.txt", text, "utf8");
-  // Self-verify: the written output must be byte-identical to the source.
-  const written = readFileSync("/output/entry.txt", "utf8");
-  if (written !== text) {
-    throw new Error("verify: /output/entry.txt differs from entry.txt");
-  }
-  console.log(`wrote /output/entry.txt (${text.length} chars, ${countWords(text)} words)`);
-}
-
-main();
+process.stdout.write(entry + "\n");
