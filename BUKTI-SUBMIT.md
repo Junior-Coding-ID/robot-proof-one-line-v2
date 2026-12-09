@@ -1,60 +1,52 @@
-# BUKTI-SUBMIT — robot-proof-one-line-v2 (v-next)
+# BUKTI-SUBMIT — Funniest "I'm Not a Robot" Proof v3
 
-Bounty: https://make.fun/bounty/u-hamsyh-funniest-i-m-not-a-robot-proof-wins-8f6807f8
-Bounty: Funniest "I'm Not a Robot" Proof Wins — $2, top 3 (1st $1.30 / 2nd $0.40 / 3rd $0.30)
-R2 cutoff: 9 Des 2026 23:00 WIB. Build selesai: 9 Des 2026 ~17:35 WIB.
-Repo tujuan: Junior-Coding-ID/robot-proof-one-line-v2 (reuse, commit baru — upload oleh parent, bukan builder).
+- **Bounty:** https://make.fun/bounty/u-hamsyh-funniest-i-m-not-a-robot-proof-wins-8f6807f8 ($2, top 3, final 10 Des 2026 07:00 WIB)
+- **Repo reuse:** Junior-Coding-ID/robot-proof-one-line-v2 (tidak dibuat repo baru)
+- **Build dir:** `~/workspace/bounty-00h30-10des/robot-proof-v3-build/` (clean-room, fresh write — tidak membaca/menyalin file build lama)
 
-## FINAL LOCK (FASE 2 Gemini, terverifikasi parent)
+## FINAL LOCK v3 (FASE 2 ChatGPT-2 REPLACE atas FASE 1)
 
-> I held a grudge against my microwave for two years because its beep sounded sarcastic the morning I got dumped.
+```text
+A pigeon stole the chip from my hand; I apologized for startling it when I reached for the rest.
+```
 
-- Kata: **20** (maks 25) — terverifikasi dari file entry.txt
-- Karakter: **111** (rentang 1–250) — terverifikasi dari file entry.txt
-- Kalimat: **1** — terverifikasi (1 tanda titik)
-- ASCII: **ya**
-- Trailing newline: **tidak ada** (file 111 byte = tepat isi entry)
+- 19 kata, 96 karakter, 1 kalimat, ASCII, tanpa trailing newline.
+- Jawaban lama v-next TIDAK dipakai: "I held a grudge against my microwave for two years because its beep sounded sarcastic the morning I got dumped." (111 kar, 20 kata — NULL R2 karena main.ts-nya tidak menulis /output/entry.txt).
+- Cadangan (tidak dipakai): Lemon 14 kata/74 kar; Conductor FASE 1 22 kata/133 kar.
+- Pigeon = final lock sesi Rebuild lama (E04) yang TIDAK PERNAH di-submit (R1 = parkir $14, R2 = microwave) — sah dipakai sebagai v3.
 
-## Hash (sha256)
+## Percakapan AI
 
-- entry.txt: `ad9148fc0c26a963cf2a8655ff7783dff4d9194be6cfd0297b422173f060a889`
-- main.ts: `6311851dd0fda7da282f528a3f895c2c64215a8db4de2ddc28c473a885ed316c`
+- **FASE 1 (ChatGPT, share):** https://chatgpt.com/share/6b1998f6-4858-83ec-aeac-18678c5b9b4e
+- **FASE 2 (ChatGPT-2, share):** https://chatgpt.com/share/6b199fe5-c1c8-83ec-8d04-40f3f7df5528
 
-## Tes `node main.ts` (2x)
+## Hasil tes (10 Des 2026, Node v24.22.1, perintah `node main.ts`)
 
-- Run 1: exit 0, output == entry persis
-- Run 2: exit 0, output == entry persis
-- `cmp` run1 vs run2: **byte-identik**
+Program dijalankan 2x dari keadaan bersih (`rm -rf /output` sebelum tiap run).
+Kedua run menulis `/output/entry.txt` yang byte-identik satu sama lain DAN
+sama persis dengan `entry.txt`.
 
-## Test gate lokal
+| Artefak | sha256 |
+| --- | --- |
+| `entry.txt` | `37e6fa3dc30790599f15e9512685c6195213787db1f497d739f8f090019024e6` |
+| `/output/entry.txt` run 1 | `37e6fa3dc30790599f15e9512685c6195213787db1f497d739f8f090019024e6` |
+| `/output/entry.txt` run 2 | `37e6fa3dc30790599f15e9512685c6195213787db1f497d739f8f090019024e6` |
+| `main.ts` | `ca7dd2ed3fcc4e50a82ad1fd6482a48693b1a4cc26af19fd4a139773085f5cd6` |
+| `README.md` | `27bdbb4f14ecbf53481184633a784421c4594f4b6fa6ec27c2120ad564282ece` |
+| `LICENSE` | `f08b88d6768f63f0bb23457f4b2d9b39d74bfa9bd9babfa042c377fac9e942e1` |
 
-- 1 kalimat, ≤25 kata, 1–250 karakter, ASCII → **GREEN**
-  (`{chars: 111, words: 20, sentences: 1, ascii: true}`)
+- `entry.txt`: 96 byte, 0 newline (1 baris), tanpa trailing newline, ASCII only,
+  19 kata, 1 kalimat, cocok persis (byte-for-byte) dengan FINAL LOCK di atas.
+- `entry.txt` TIDAK berubah selama proses build (sha256 sama sebelum/sesudah tes).
+- `main.ts` ditulis dalam 2 pesan terpisah: tulis penuh → tes run 1 → edit
+  perbaikan nyata (validasi 1 kalimat + cek ulang word count file output) → tes run 2.
+- Gerbang kritis TERPENUHI: `main.ts` MENULIS `/output/entry.txt` (bukan cuma
+  print ke stdout), lalu baca kembali dan bandingkan byte-for-byte + sha256;
+  mismatch → exit 1.
+- README.md memuat 3 badge live make.fun (kompetisi + rank + reward) sebagai
+  image link Markdown di bagian atas, URL verbatim — syarat lolos 422 repo_readme.
 
-## Grep pola terlarang di main.ts
+## Status submit
 
-- Pola: `process.cwd`, `__dirname`, `argv[2]`, `OUTPUT_DIR`, `rmSync` → **0 match**
-
-## Sesi build tercatat
-
-- main.ts ditulis dalam 3 pesan asisten berbeda (chunk 1 → tes → chunk 2 validasi gate → tes → chunk 3 error-handling + cek newline → tes final 2x).
-- Ditulis FRESH di direktori baru `~/workspace/bounty-17h00-09des/robot-proof-vnext-build`; tidak ada file yang dibaca/dsalin/diimpor dari direktori build lama mana pun.
-- Node murni (`node:fs`, `node:path`, `node:url`) — tanpa API Deno.
-
-## Kit resmi
-
-- Binary CLI `makefun` tidak ditemukan di PATH; halaman bounty tidak mengekspos tautan kit/validator yang bisa diunduh. Gate dibangun dari brief halaman bounty yang terverifikasi (1 kalimat, maks 25 kata) + gate tertulis di tugas.
-- Halaman bounty terverifikasi 9 Des 2026 10:31 UTC: $2 reward, ends Thu Dec 10 2026 12:00 AM UTC. R2 cutoff per tugas: 9 Des 2026 23:00 WIB.
-
-## Link share FASE 2
-
-- https://share.gemini.google/7OISlq2ZYRod
-
-## Cek duplikasi
-
-- Exact-phrase web search (`"I held a grudge against my microwave for two years because its beep sounded sarcastic"`), 9 Des 2026: **0 hasil memuat kalimat persis** (7 hasil terkait microwave umum, tidak ada yang identik).
-
-## Git lokal
-
-- Commit hash: `e57fa94` (pesan: "robot-proof-one-line-v2: microwave grudge one-liner (20 words, 111 chars)")
-- Identitas lokal diset di repo build (user.email + user.name).
+BELUM di-commit / di-push / di-upload / di-submit — upload + push dilakukan
+parent sesudah verifikasi (sesuai tugas build lokal ini).

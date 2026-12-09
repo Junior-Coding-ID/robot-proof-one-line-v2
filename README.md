@@ -1,33 +1,28 @@
-# robot-proof-one-line-v2
+# Funniest "I'm Not a Robot" Proof — v3
 
-[![Bounty](https://make.fun/badge/u-hamsyh-funniest-i-m-not-a-robot-proof-wins-8f6807f8.svg)](https://make.fun/bounty/u-hamsyh-funniest-i-m-not-a-robot-proof-wins-8f6807f8)
+[![Competition](https://make.fun/badge/u-hamsyh-funniest-i-m-not-a-robot-proof-wins-8f6807f8.svg)](https://make.fun/bounty/u-hamsyh-funniest-i-m-not-a-robot-proof-wins-8f6807f8)
 [![Rank](https://make.fun/badge/u-hamsyh-funniest-i-m-not-a-robot-proof-wins-8f6807f8/Junior-Coding-ID/robot-proof-one-line-v2/rank.svg)](https://make.fun/bounty/u-hamsyh-funniest-i-m-not-a-robot-proof-wins-8f6807f8)
 [![Reward](https://make.fun/badge/u-hamsyh-funniest-i-m-not-a-robot-proof-wins-8f6807f8/Junior-Coding-ID/robot-proof-one-line-v2/reward.svg)](https://make.fun/bounty/u-hamsyh-funniest-i-m-not-a-robot-proof-wins-8f6807f8)
 
-Entry v-next untuk bounty make.fun **Funniest "I'm Not a Robot" Proof Wins** — 1 kalimat, maks 25 kata, pot $2 top 3.
+Entry for the [make.fun bounty "Funniest I'm Not a Robot Proof"](https://make.fun/bounty/u-hamsyh-funniest-i-m-not-a-robot-proof-wins-8f6807f8) ($2, top 3, final 10 Dec 2026 07:00 WIB).
 
-## Entry
+## Entry (v3 — FASE 2 REPLACE over FASE 1)
 
-> I held a grudge against my microwave for two years because its beep sounded sarcastic the morning I got dumped.
+> A pigeon stole the chip from my hand; I apologized for startling it when I reached for the rest.
 
-- **20 kata, 111 karakter, 1 kalimat, ASCII** — lolos gate (≤25 kata, 1–250 karakter).
-- Cek duplikasi web (frasa persis): **0 hasil**.
+19 words, 96 characters, one sentence. The mechanism: a moral reversal — the food thief gets the apology — a spontaneous, self-disadvantaging social behaviour that is hard for an AI to fake.
 
-## Menjalankan
+## How it runs
+
+`main.ts` (pure Node) reads `entry.txt`, validates it (one line, ASCII, no leading/trailing whitespace, at most 25 words, exactly one sentence), writes it to `/output/entry.txt`, then reads it back and verifies byte-for-byte equality plus matching sha256.
 
 ```sh
 node main.ts
 ```
 
-`main.ts` membaca `entry.txt` dari direktori yang sama, memvalidasi gate
-(1 kalimat, ≤25 kata, 1–250 karakter, ASCII, tanpa trailing newline),
-lalu mencetak entry. Node murni (`node:fs`, `node:path`, `node:url`).
+## Files
 
-## File
-
-- `entry.txt` — teks entry persis (1 baris, tanpa trailing newline)
-- `main.ts` — runner + validasi gate
-- `BUKTI-SUBMIT.md` — bukti build & tes
-
-Repo tujuan: `Junior-Coding-ID/robot-proof-one-line-v2` (reuse, commit baru).
-Bounty: https://make.fun/bounty/u-hamsyh-funniest-i-m-not-a-robot-proof-wins-8f6807f8
+- `entry.txt` — the judged one-line entry (96 bytes, no trailing newline)
+- `main.ts` — the program that writes `/output/entry.txt`
+- `BUKTI-SUBMIT.md` — verified counts, test results, AI session links
+- `LICENSE` — MIT
